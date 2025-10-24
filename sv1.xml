@@ -1,0 +1,1242 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Blogger Theme: Tormuj
+  Developed by: Mehedi Hasan Tushar
+  Purpose: Help raise funds for Palestinian children through ad views
+-->
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta name='viewport' content='width=device-width, initial-scale=1'/>
+  
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <!-- Meta Umum -->
+  <b:include data='blog' name='google-analytics'/>
+
+  <link expr:href='data:view.url.canonical' rel='canonical'/>
+  <link expr:href='data:blog.blogspotFaviconUrl' rel='icon' type='image/x-icon'/>
+  <b:if cond='data:blog.adultContent'>
+    <meta content='adult' name='rating'/>
+  </b:if>
+  <b:tag cond='data:blog.googleProfileUrl' expr:href='data:blog.googleProfileUrl' name='link' rel='publisher'/>
+  <link expr:href='data:blog.homepageUrl.canonical' expr:hreflang='data:blog.locale' rel='alternate'/>
+  <meta content='blogger' name='generator'/>
+  <meta expr:charset='data:blog.encoding'/>
+
+  <!-- Meta Kata Kunci -->
+  <meta content='Tormuj, Palestine help, Gaza donation, Gaza relief, ফিলিস্তিন সাহায্য, মানবতার পাশে, Tormuj.org, তরমুজ, ওআরজি, humanitarian aid, humanitarian support, Stand for Humanity, donate without money, Islamic Relief, MAP, PCRF, UNRWA' name='keywords'/>
+  <meta expr:content='data:blog.title' property='article:tag'/>
+
+  <!-- Meta Deskripsi -->
+  <b:if cond='data:view.description'>
+    <meta expr:content='data:view.description.escaped' name='description'/>
+    <meta expr:content='data:view.description.escaped' property='og:description'/>
+  </b:if>
+
+  <!-- Meta Judul -->
+  <b:if cond='data:view.isHomepage or (data:view.isSearch and !data:view.isLabelSearch and !data:blog.searchQuery)'>
+    <title><data:view.title.escaped/>.org | এক ক্লিকে ফিলিস্তিনের পাশে</title>
+    <meta expr:content='data:view.title' property='og:title'/>
+    <meta expr:content='data:view.title' property='og:image:alt'/>
+    <meta expr:content='data:view.title' name='twitter:title'/>
+    <meta expr:content='data:view.title' name='twitter:image:alt'/>
+  <b:elseif cond='data:view.isSingleItem or data:view.isSearch or data:view.isArchive'/>
+    <title><data:blog.pageName/></title>
+    <meta expr:content='data:blog.pageName + " - " + data:blog.title' property='og:title'/>
+    <meta expr:content='data:blog.pageName + " - " + data:blog.title' property='og:image:alt'/>
+    <meta expr:content='data:blog.pageName + " - " + data:blog.title' name='twitter:title'/>
+    <meta expr:content='data:blog.pageName + " - " + data:blog.title' name='twitter:image:alt'/>
+  <b:elseif cond='data:view.isError'/>
+    <title>Page Not Found</title>
+    <meta expr:content='"Page Not Found - " + data:blog.title' property='og:title'/>
+    <meta expr:content='"Page Not Found - " + data:blog.title' property='og:image:alt'/>
+    <meta expr:content='"Page Not Found - " + data:blog.title' name='twitter:title'/>
+    <meta expr:content='"Page Not Found - " + data:blog.title' name='twitter:image:alt'/>
+  <b:else/>
+    <title><data:view.title/></title>
+    <meta expr:content='data:view.title' property='og:title'/>
+    <meta expr:content='data:view.title' property='og:image:alt'/>
+    <meta expr:content='data:view.title' name='twitter:title'/>
+    <meta expr:content='data:view.title' name='twitter:image:alt'/>
+  </b:if>     
+
+  <!-- Favicon ICO -->
+  <link href='https://drive.google.com/uc?export=download&amp;id=1pVOgB6LCXU3dz-HzJwJcpKccLJVFJ-TH' rel='shortcut icon' type='image/x-icon'/>
+
+  <!-- PNG Favicons -->
+  <link href='https://drive.google.com/uc?export=download&amp;id=1UquuJyDrCdKU-re_iokfiPBPgBmxkY_I' rel='icon' sizes='96x96' type='image/png'/>
+  <link href='https://drive.google.com/uc?export=download&amp;id=1_vA8g6X7csi3f9Luz4U-a2qbs8Pbth4X' rel='icon' sizes='192x192' type='image/png'/>
+  <link href='https://drive.google.com/uc?export=download&amp;id=1XGeRBrX44myTi87HpI7grFrocYv48auX' rel='icon' sizes='512x512' type='image/png'/>
+
+  <!-- SVG Favicon -->
+  <link href='https://drive.google.com/uc?export=download&amp;id=1aQEsa3A-mnPb9oAPNgva18P08_FV55r4' rel='icon' type='image/svg+xml'/>
+
+  <!-- Apple Touch Icon -->
+  <link href='https://drive.google.com/uc?export=download&amp;id=13S4NV53Jfn0N7iYIXGWXeFH-k6ejLGzN' rel='apple-touch-icon' sizes='180x180'/>
+
+  <!-- Web App Manifest -->
+  <link href='https://drive.google.com/uc?export=download&amp;id=1eV-eysNvhVmSKOpxYes6gIsEQyh2PNsM' rel='manifest'/>
+
+  <!-- Mobile App Title -->
+  <meta content='Tormuj' name='apple-mobile-web-app-title'/>
+
+  <!-- Meta Image -->
+  <b:if cond='data:widgets'>
+    <b:loop values='data:widgets.Blog.last.posts where (p =&gt; p.featuredImage) map (p =&gt; p.featuredImage) limit 1' var='imageUrl'>
+      <meta expr:content='resizeImage(data:imageUrl,1200,"1200:1200")' property='og:image'/>
+    </b:loop>
+  </b:if>
+  
+  <meta expr:content='data:view.isHomepage ? "website" : "article"' property='og:type'/>
+  <meta expr:content='data:view.url.canonical' property='og:url'/>
+
+  <!-- Meta Robot -->
+  <b:if cond='!data:view.isError and !data:view.isArchive and !data:view.isSearch'>
+    <meta content='index, follow' name='robots'/>
+  </b:if>
+
+<!-- JSON-LD Schema Markup -->
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Tormuj",
+        "url": "https://www.tormuj.org/",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.tormuj.org/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+      </script>
+
+  <!-- Referrer Policy -->
+  <meta name="referrer" content="strict-origin-when-cross-origin"/>
+
+  <b:skin><![CDATA[
+    body {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+      color: #222;
+    }
+    header {
+      background-color: #ff4d4d;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+    .logo-icon {
+      font-size: 1em;
+    }
+    header p {
+      margin: 10px 0 0;
+      font-style: italic;
+      font-size: 0.9em;
+    }
+    nav {
+      background-color: #333;
+      text-align: center;
+      padding: 12px 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+      font-size: 1em;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .slider {
+      width: 100%;
+      max-width: 900px;
+      margin: 20px auto;
+      position: relative;
+    }
+    .slides {
+      display: flex;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .slides img {
+      width: 100%;
+      display: none;
+    }
+    .slides img.active {
+      display: block;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+.page-content {
+  display: none;
+  max-width: 800px;
+  margin: -10px auto;
+  padding: 20px;
+  background: transparent; /* সাদা ব্যাকগ্রাউন্ড বাদ দিয়ে থিমের ব্যাকগ্রাউন্ডে মিশিয়ে দেওয়া */
+  border-radius: 0;         /* কোন রাউন্ডেড কর্নার নয় */
+  box-shadow: none;         /* শ্যাডো সরিয়ে ফেলা */
+}
+ 
+
+    .back-btn {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+   i {
+  font-size: 16px; /* আগের 24px থেকে ছোট করা হলো */
+  margin: 6px;     /* স্পেসও কিছুটা কমানো হলো */
+  color: #333;
+  transition: 0.3s;
+}
+
+i:hover {
+  color: #007bff;
+}
+
+    .start-button {
+      background-color: #28a745;
+      color: white;
+      padding: 18px 35px;
+      font-size: 1.3em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .start-button:hover {
+      background-color: #218838;
+    }
+    .hero-image {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+    .highlight {
+      background-color: #fff4e6;
+      border-left: 6px solid #ffa502;
+      padding: 15px;
+      margin: 30px 0;
+      font-size: 1.1em;
+    }
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      background-color: #ddd;
+      text-align: center;
+      font-size: 0.9em;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+    @media only screen and (max-width: 600px) {
+      header h1 {
+        font-size: 2.2em;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+      }
+      
+    }
+  ]]></b:skin>
+</head>
+<body>
+  <header>
+    <h1><span class="logo-icon"></span> <span class="logo-text">Tormuj</span></h1>
+    <p>আপনার ক্লিকেই হতে পারে একটি শিশুর মুখে হাসি</p>
+  </header>
+  <nav>
+    <a href='/' onclick="showHome(); return false;">Home</a>
+    <a href='#help' onclick="showPage('help', 'ad1'); return false;">Start Helping</a>
+    <a href='#about' onclick="showPage('about'); return false;">About Us</a>
+    <a href='#how-it-works' onclick="showPage('how-it-works'); return false;">How it Works</a>
+    <a href='#transparency' onclick="showPage('transparency'); return false;">Transparency</a>
+    <a href='#contact' onclick="showPage('contact'); return false;">Contact Us</a>
+  </nav>
+
+<div id="main-content">
+  <!-- 📸 Slider Section -->
+  <div class='slider'>
+    <div class='slides'>
+      <img src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsz8WLTdfXZJ3boxYsEFm2ruQCrNYII4GmKet1tyrm_GyTjpKHwSNlsbn5gCprqYfKpNazQ1ZawiJNVk79PKIKdCO9xQyPJ_tMT5oA_lF3HTkFfSEtGyA4XWSgS7PNinvFbWyJOVQPndqCJF0QL57aBBz0l-Y5zba2iDrj-jkg0U9nCd3AdqCHmn0rQr4/s320/AP25193693752176-1752397782.webp' class='active' alt='Slide 1'/>
+      <img src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgsmgbvftCzRErcjlG1kaVcRCFaeupIgKOUTd5l933pJgGNXMuiPxyNT-d0PaCvBHarWN6jw2xWfH1Q6-6UtwLr79Xd9XP2xIO0RXpOglEYtIvz4ItI8gTPFeVSzAMDFI59Q7CrmeWZRbt173aSWZWVmav34CjgMod4kGF3qyR_wJYnMg7-vDvBHGUbQog/s320/AP25193363408951-1752397734.jpg' alt='Slide 2'/>
+      <img src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgkl8R339NodOjbfSj-03Idro9TFk0kX3IU1sEqUqmFkNDH0NoNiXdfM4V0rhgvqsUewX1TOv2l1Qppcn1dSpen8ch2MoG5ssMj5Z9Pic6lFBwOvpWmbwxBKjw5uYeavKHbK-CWkbM7i2PrB772MC6zKH5tPdVKIwMlseeEKj2aujpOBu20G-bX20h-eSw/s320/war-khalil-1748515400.jpg' alt='Slide 3'/>
+    </div>
+  </div>
+  <script>
+    var slides = document.querySelectorAll('.slides img');
+    let index = 0;
+    setInterval(() => {
+      slides[index].classList.remove('active');
+      index = (index + 1) % slides.length;
+      slides[index].classList.add('active');
+    }, 4000);
+  </script>
+
+  <div class='container'>
+    <h2>🇵🇸 ফিলিস্তিনের শিশুদের পাশে দাঁড়ান</h2>
+    <p>আমাদের ছোট্ট উদ্যোগ “Tormuj” এর মাধ্যমে আপনি শুধুমাত্র কিছু ক্লিক করে অসহায় শিশুদের মুখে হাসি ফেরাতে পারেন। কোনো অর্থ না দিয়েও আপনি হয়ে উঠতে পারেন একজন মানবিক নায়ক।</p>
+    <div class="highlight">
+      <strong>👉 প্রতিটি ক্লিকে আমরা কিছু আয় করি</strong> — এবং সেই অর্থই যায় শিশুদের খাদ্য, ওষুধ ও আশ্রয়ের জন্য মানবিক সাহায্য হিসেবে।
+    </div>
+
+    <button onclick="showPage('help', 'ad1')" class='start-button'>Start Helping Now</button>
+
+<img src="https://i.postimg.cc/XvwJJ9xP/images-4.jpg" alt="Free Palestine" style="width:100%; max-width:600px; border-radius:10px; margin:20px 0;" />
+
+<div id="quote-container" style="max-width:600px; margin:20px auto; font-family:sans-serif; font-size:14px;"></div>
+
+    <!-- 🔗 Social Share -->
+    <div style="margin: 30px 0;">
+      <h3>🔗 এই উদ্যোগটি শেয়ার করুন:</h3>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https://yourdomain.com" target="_blank"><i class="fab fa-facebook"></i> Facebook</a> |
+      <a href="https://twitter.com/intent/tweet?text=Support+Palestinian+Children+by+clicking+ads+on+Tormujer+Jonno!&amp;url=https://yourdomain.com" target="_blank"><i class="fab fa-twitter"></i> Twitter</a> |
+      <a href="https://api.whatsapp.com/send?text=https://yourdomain.com" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+
+    <!--  Visitor Counter -->
+    <div style="margin: 30px 0;">
+      <h4>এই পর্যন্ত মোট ভিজিটর:</h4>
+      <script type="text/javascript" src="//counter.websiteout.net/js/9/0/0/0"></script>
+    </div>
+
+<div style="background-color:#fff3cd; color:#856404; padding:10px; text-align:center; font-size:14px; border:1px solid #ffeeba;">
+    🔔 এই ওয়েবসাইট বর্তমানে <strong>Beta</strong> পর্যায়ে রয়েছে। আমরা ক্রমাগত উন্নয়ন করছি, এবং খুব শীঘ্রই নতুন আপডেট আসছে।
+</div>
+
+    <b:section id='main' class='main' maxwidgets='1' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' title='Main Blog Posts' type='Blog'/>
+    </b:section>
+  </div>
+</div>
+
+ <!-- ডাইনামিক কন্টেন্ট (সব পেজ একসাথে) -->
+    <div id="dynamic-content" style="display:none;">
+      <!-- Start Helping পেজ -->
+      <div id="help-content" class="page-content">
+       <!-- <button class="back-btn" onclick="showHome()">← Back to Home</button>-->
+        
+        <div class="post-body">
+       <h2 style="text-align:center;">🇵🇸 Help Palestinian Children</h2>
+
+<div style="text-align:center;">
+  <img src="https://cdn.pixabay.com/photo/2017/08/01/09/15/children-2565816_1280.jpg" alt="Palestinian Child" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:20px;" />
+</div>
+
+<p style="text-align:justify; max-width:700px; margin:auto;">
+  ফিলিস্তিনের হাজারো শিশু প্রতিদিন যুদ্ধ, ক্ষুধা ও নিরাপত্তাহীনতার মধ্যে জীবন কাটাচ্ছে। স্কুল আর খেলার মাঠের বদলে তারা দেখছে বোমা, ধ্বংসস্তূপ আর অভাবের কষ্ট। এখনই সময় কিছু করবার।
+</p>
+
+<p style="text-align:justify; max-width:700px; margin:auto;">
+  <strong>এই website-এ আপনি শুধু কয়েকটি বাটনে ক্লিক করলেই শিশুদের খাদ্য, পানি, শিক্ষা এবং নিরাপদ আশ্রয়ের জন্য সাহায্য করতে পারেন।</strong>
+</p>
+<br />
+<h3 style="text-align:center;">👇 আপনার মিশন 👇</h3>
+
+<!-- Click Buttons -->
+<div id="click-area" style="text-align:center; margin: 30px 0;">
+  <div class="button-block">
+    <button id="btn-feed" onclick="handleClick('btn-feed', 'btn-water', 'msg-feed', 'ad2')" class="action-btn" style="background-color:#28a745;">🍼 Click to Feed</button>
+  </div>
+  <div class="button-block" style="display:none;">
+    <button id="btn-water" onclick="handleClick('btn-water', 'btn-education', 'msg-water', 'ad3')" class="action-btn" style="background-color:#007bff;">🚰 Click for Water</button>
+  </div>
+  <div class="button-block" style="display:none;">
+    <button id="btn-education" onclick="handleClick('btn-education', 'btn-shelter', 'msg-education', 'ad4')" class="action-btn" style="background-color:#ffc107; color:#000;">💉 Click to Save a Life</button>
+  </div>
+  <div class="button-block" style="display:none;">
+    <button id="btn-shelter" onclick="handleClick('btn-shelter', null, null, 'ad5')" class="action-btn" style="background-color:#6f42c1;">🏠 Click to Provide Shelter</button>
+  </div>
+</div>
+
+<!-- Progress & Feedback -->
+<div style="text-align:center;">
+  <div id="progress-bar" style="width:80%; height:20px; background:#eee; border-radius:10px; margin:20px auto; overflow:hidden;">
+    <div id="progress-fill" style="height:100%; width:0%; background:#28a745;"></div>
+  </div>
+
+  <div id="msg-feed" class="feedback-msg">✔️ ধন্যবাদ! আপনি একজন শিশুকে খাবার পেতে সাহায্য করেছেন।</div>
+  <div id="msg-water" class="feedback-msg">✔️ ধন্যবাদ! আপনি একজন শিশুর জন্য পানি নিশ্চিত করেছেন।</div>
+  <div id="msg-education" class="feedback-msg">✔️ ধন্যবাদ! আপনার ক্লিকে একটি জীবন রক্ষা পেতে পারে।</div>
+
+  <div id="success-msg" style="font-size:1.3em; font-weight:bold; color:#d63384; display:none; margin-top:20px;">
+    🎉 আপনি চারটি ক্লিক সম্পন্ন করেছেন! অসহায় শিশুদের পাশে দাঁড়ানোর জন্য ধন্যবাদ ❤️
+  </div>
+  <p style="margin-top:10px;"><em>⏳ প্রতিটি ক্লিকের পর কিছুক্ষণ অপেক্ষা করুন।</em></p>
+</div>
+
+<div style="background-color: #fde2e2; color: #b30000; border: 1px solid #f5c2c2; padding: 10px; border-radius: 6px; font-size: 14px; font-family: sans-serif; margin: 10px 0;">
+“ক্লিক করলে একটি নতুন ট্যাবে বিজ্ঞাপন খুলবে। সেখানে কিছুক্ষণ অপেক্ষা করুন, তারপর ফিরে আসুন।”
+
+</div>
+
+<!-- Popup Modal -->
+<div id="thank-you-popup" class="popup-backdrop">
+  <div class="popup-content">
+    <button onclick="closePopup()" class="popup-close">&#215;</button>
+    <h3>💚 ডেভেলপারের পক্ষ থেকে ধন্যবাদ!</h3>
+    <p>আপনার মূল্যবান ক্লিকগুলো শিশুদের জীবন পরিবর্তন করতে সাহায্য করে।</p>
+    <p><strong>দিনে কয়েকবার এই ওয়েবসাইটে আসার অনুরোধ রইল।</strong></p>
+  </div>
+</div>
+
+<!-- Styling -->
+<style>
+  .action-btn {
+    margin: 10px;
+    padding: 15px 25px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .action-btn:hover {
+    opacity: 0.85;
+  }
+
+  .feedback-msg {
+    display: none;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #28a745;
+  }
+
+  .popup-backdrop {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .popup-content {
+    background: #1e1e2f;
+    color: #f0f0f0;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    text-align: center;
+    animation: fadeIn 0.5s ease-out;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  }
+
+  .popup-close {
+    position: absolute;
+    top: 10px; right: 15px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: #ccc;
+    cursor: pointer;
+  }
+
+  .popup-close:hover {
+    color: #fff;
+  }
+
+  .button-block {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 40px;
+  }
+
+  .cooldown-timer {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .cooldown-timer svg {
+    transform: rotate(-90deg);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+
+<!-- JavaScript -->
+<script><![CDATA[
+  let totalClicks = 0;
+  const maxClicks = 4;
+  let isWaiting = false;
+  let currentAdScriptId = null;
+
+  const adScripts = {
+    ad1: '//pl27380191.profitableratecpm.com/40/19/3f/40193fa7142413510c9c608c900912e7.js',
+    ad2: '//pl27380191.profitableratecpm.com/40/19/3f/40193fa7142413510c9c608c900912e7.js',
+    ad3: '//pl27380191.profitableratecpm.com/40/19/3f/40193fa7142413510c9c608c900912e7.js',
+    ad4: '//pl27380191.profitableratecpm.com/40/19/3f/40193fa7142413510c9c608c900912e7.js',
+    ad5: '//example.com/ad4.js'
+  };
+
+  function handleClick(currentBtnId, nextBtnId, msgId, adKey) {
+    if (isWaiting) return;
+    isWaiting = true;
+
+    // Load ad script
+    loadAd(adKey);
+
+    const currentBtn = document.getElementById(currentBtnId);
+    const parentBlock = currentBtn.closest('.button-block');
+    currentBtn.style.display = "none";
+
+    if (msgId) {
+      const msg = document.getElementById(msgId);
+      msg.style.display = "block";
+      setTimeout(() => {
+        msg.style.display = "none";
+      }, 3000);
+    }
+
+    totalClicks = Math.min(totalClicks + 1, maxClicks);
+    let progress = (totalClicks / maxClicks) * 100;
+    document.getElementById("progress-fill").style.width = progress + "%";
+
+    showCooldown(5, parentBlock);
+
+    setTimeout(() => {
+      if (nextBtnId) {
+        const nextBtn = document.getElementById(nextBtnId);
+        nextBtn.closest('.button-block').style.display = "inline-block";
+      }
+
+      if (totalClicks === maxClicks) {
+        document.getElementById("success-msg").style.display = "block";
+        setTimeout(() => {
+          if (!hasSeenPopupToday()) {
+            document.getElementById("thank-you-popup").style.display = "flex";
+            setPopupSeenToday();
+          }
+        }, 3000);
+      }
+
+      isWaiting = false;
+    }, 5000);
+  }
+
+  function showCooldown(seconds, parentElement) {
+    const cooldownHTML = `
+      <div class="cooldown-timer">
+        <div style="width:120px; height:120px; margin:auto; position:relative;">
+          <svg width="120" height="120">
+            <circle cx="60" cy="60" r="55" stroke="#ddd" stroke-width="8" fill="none" />
+            <circle id="cooldown-circle" cx="60" cy="60" r="55" stroke="#28a745" stroke-width="8" fill="none"
+              stroke-dasharray="345" stroke-dashoffset="0" transform="rotate(-90 60 60)" />
+          </svg>
+          <div id="cooldown-text" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+           font-size:20px; font-weight:bold;">${seconds}</div>
+        </div>
+        <p style="margin-top:5px; color:#555;">অনুগ্রহ করে অপেক্ষা করুন...</p>
+      </div>`;
+
+    const existing = parentElement.querySelector('.cooldown-timer');
+    if (existing) existing.remove();
+    parentElement.insertAdjacentHTML('beforeend', cooldownHTML);
+
+    const circle = parentElement.querySelector('#cooldown-circle');
+    const text = parentElement.querySelector('#cooldown-text');
+    const totalLength = 2 * Math.PI * 55;
+    circle.setAttribute("stroke-dasharray", totalLength);
+    circle.setAttribute("stroke-dashoffset", 0);
+
+    let current = seconds;
+    let interval = setInterval(() => {
+      current--;
+      text.innerText = current;
+      let offset = totalLength * (1 - current / seconds);
+      circle.setAttribute("stroke-dashoffset", offset);
+
+      if (current <= 0) {
+        clearInterval(interval);
+        const timer = parentElement.querySelector('.cooldown-timer');
+        if (timer) timer.remove();
+      }
+    }, 1000);
+  }
+
+  function closePopup() {
+    document.getElementById("thank-you-popup").style.display = "none";
+  }
+
+  function hasSeenPopupToday() {
+    const shownDate = localStorage.getItem("popup_shown_date");
+    const today = new Date().toISOString().split("T")[0];
+    return shownDate === today;
+  }
+
+  function setPopupSeenToday() {
+    const today = new Date().toISOString().split("T")[0];
+    localStorage.setItem("popup_shown_date", today);
+  }
+
+  function removeCurrentAdScript() {
+    if (currentAdScriptId) {
+      const oldScript = document.getElementById(currentAdScriptId);
+      if (oldScript) {
+        oldScript.remove();
+      }
+      currentAdScriptId = null;
+    }
+  }
+
+  function loadAd(adKey) {
+    if (!adKey || !adScripts[adKey]) return;
+
+    removeCurrentAdScript();
+
+    const script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.src = adScripts[adKey];
+    script.id = 'ad-script-' + adKey;
+    document.body.appendChild(script);
+    currentAdScriptId = 'ad-script-' + adKey;
+  }
+]]></script>
+        </div>
+      </div>
+
+   <!-- Transparency পেজ -->
+      <div id="transparency-content" class="page-content">
+       <!-- <button class="back-btn" onclick="showHome()">← Back to Home</button>-->
+        <h2>📊 Transparency Report</h2>
+        <div class="post-body">
+        <p>
+আমরা বিশ্বাস করি <strong>মানবিক সহায়তা</strong> কখনোই গোপন থাকা উচিত নয়। তাই "Tormuj"-এ আপনার প্রতিটি ক্লিকের আয় কোথায় যাচ্ছে তা প্রকাশ্য রাখা আমাদের নৈতিক দায়িত্ব।
+</p>
+
+<h3>🔍 আমাদের প্রতিশ্রুতি:</h3>
+<ul>
+  <li>প্রতিমাসে Ad View ও আয় সংক্রান্ত রিপোর্ট প্রকাশ করা হবে</li>
+  <li>সেই অর্থ কিভাবে ও কোথায় পাঠানো হয়েছে – বিস্তারিত প্রকাশ</li>
+  <li>সবকিছু থাকবে জনসাধারণের জানার জন্য উন্মুক্ত</li>
+</ul>
+
+<h3>📅 মাসিক রিপোর্ট :</h3>
+
+<style>
+  .report-table {
+    border-collapse: collapse;
+    width: 80%;
+    margin: 0 auto;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .report-table th {
+    background-color: #f2f2f2;
+    color: #333;
+    padding: 12px;
+    text-align: left;
+    border-bottom: 2px solid #ddd;
+  }
+
+  .report-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .report-table tr:hover {
+    background-color: #fafafa;
+  }
+</style>
+
+<table class="report-table">
+  <tr>
+    <th>মাস</th>
+    <th>আয় (USD)</th>
+    <th>ব্যয়ের খাত</th>
+  </tr>
+  <tr>
+    <td>আগস্ট ২০২৫</td>
+    <td>—</td>
+    <td>Coming soon...</td>
+  </tr>   
+</table>
+
+<p style="margin-top: 20px;"><em>আপনার প্রতি ভিজিট আমাদের বিশ্বাসযোগ্যতাকে আরও শক্তিশালী করে। ধন্যবাদ পাশে থাকার জন্য।</em></p>
+        </div>
+      </div>
+
+
+      <!-- About Us পেজ -->
+      <div id="about-content" class="page-content">
+       <!-- <button class="back-btn" onclick="showHome()">← Back to Home</button>-->
+        <h2>About Us</h2>
+        <div class="post-body">
+        <p>
+<strong>“Tormuj”</strong> একটি সম্পূর্ণ মানবিক ইচ্ছাশক্তি থেকে তৈরি একটি ডিজিটাল সহায়তা প্ল্যাটফর্ম। আমরা বিশ্বাস করি — “সহযোগিতা হতে পারে সহজ, যদি আমরা প্রযুক্তিকে মানবতার পক্ষে ব্যবহার করি।”
+</p>
+
+<img src="https://cdn.pixabay.com/photo/2016/04/27/18/52/children-1355315_1280.jpg" alt="Innocent children" style="width:100%; max-width:600px; border-radius:10px; margin:20px 0;" />
+
+<p>
+ফিলিস্তিনের শিশুদের যেসব কষ্ট আমরা খবরের শিরোনামে দেখি, সেগুলো যেন একেকটি কান্নাভেজা বাস্তবতা। এই প্রকল্পে আমরা এমন একটি পদ্ধতি তৈরি করেছি যেখানে মানুষ কোনো টাকা না দিয়েও বিজ্ঞাপন দেখে সহায়তা করতে পারে।
+</p>
+
+<h3>🎯 লক্ষ্য ও উদ্দেশ্য</h3>
+<ul>
+  <li>বিজ্ঞাপন ভিউয়ের মাধ্যমে ইনকাম</li>
+  <li>অর্থ সরাসরি মানবিক কাজে ব্যয়</li>
+  <li>সহজ ভাষায় বুঝিয়ে দেওয়া কিভাবে সহায়তা হচ্ছে</li>
+  <li>ভবিষ্যতে স্বেচ্ছাসেবক ও দাতা নেটওয়ার্ক তৈরি</li>
+</ul>
+
+<p>
+এই প্ল্যাটফর্মের মাধ্যমে আমরা চাই মানবতা ফিরে আসুক — <strong>আপনার একটি ক্লিক</strong> হোক একটি শিশুর মুখে হাসি ফেরানোর শক্তি।
+</p>
+
+<p><em>– মেহেদী হাসান তুষার<br />
+প্রতিষ্ঠাতা ও ডেভেলপার<br />
+Tormuj</em></p>
+        </div>
+      </div>
+
+      <!-- How it Works পেজ -->
+      <div id="how-it-works-content" class="page-content">
+      <!--  <button class="back-btn" onclick="showHome()">← Back to Home</button>-->
+        <h2>How It Works</h2>
+        <div class="post-body">
+         <p>
+আপনি যখন এই সাইটে একটি বাটনে ক্লিক করেন, তখন আপনাকে একটি বিজ্ঞাপন বা শর্টনার লিংকে পাঠানো হয়। আপনি সেখানে 10–15 সেকেন্ড অবস্থান করলে, সেই অ্যাড ভিউ-এর জন্য আমরা কিছু অর্থ পাই। সেই অর্থ জমিয়ে আমরা ফিলিস্তিনের অসহায় শিশুদের জন্য পাঠাই খাদ্য, পানি ও ওষুধ কিনতে।
+</p>
+
+<h3>🎯 ধাপে ধাপে কিভাবে সাহায্য হয়:</h3>
+
+<ol>
+  <li>আপনি “Click to Help” টাইপ বাটনে ক্লিক করেন</li>
+  <li>একটি বিজ্ঞাপন বা শর্টনার পেজে যান</li>
+  <li>সেখানে কিছুক্ষণ অপেক্ষা করেন</li>
+  <li>আমরা প্রতি ভিউ বা ক্লিক থেকে আয় করি</li>
+  <li>এই অর্থ ১০০% মানবিক কাজে ব্যবহার করা হয়</li>
+</ol>
+
+<h3>🧠 আপনার সুবিধা:</h3>
+<ul>
+  <li>আপনার কোনো টাকা খরচ হয় না</li>
+  <li>আপনি সরাসরি দান না করেও সাহায্য করতে পারেন</li>
+  <li>আপনার বন্ধুদের জানালে আরও সাহায্য বাড়ে</li>
+</ul>
+
+<p><em>আমরা চাই এই সাইটে প্রতিটি ক্লিক হোক মানবতার জন্য একটি পদক্ষেপ।</em></p>
+        </div>
+      </div>
+
+<!-- ডেভেলপার টিম পেজ -->
+<div id="about-developers-content" class="page-content">
+ <!-- <button class="back-btn" onclick="showHome()">← Back to Home</button>-->
+  <h2>About the Developers</h2>
+  <div class="post-body">
+<br/>
+   
+    <h3>👨‍💻 ডেভেলপার টিম:</h3>
+    <ul>
+      <li>
+        <strong>মেহেদী হাসান তুষার</strong> (বয়স ১৭) <br />
+        
+     
+ <!-- <a href="https://www.facebook.com/share/17YWak5WUq/" target="_blank"><i class="fab fa-facebook"></i> Facebook</a> -->
+      </li>
+      <li>
+        <strong>আওলাদ হোসেন হিমেল</strong> (বয়স ১৭) <br />
+
+ <!-- <a href="https://www.facebook.com/profile.php?id=61578826109752" target="_blank"><i class="fab fa-facebook"></i> Facebook</a> -->
+      </li>
+    </ul>
+
+<div class="button-container">
+  <button class="support-btn" id="supportBtn">
+    <i class="fas fa-hand-holding-heart"></i> Support Now
+  </button>
+</div>
+
+<style>
+  /* Container to align button to right */
+  .button-container {
+    display: flex;
+    justify-content: flex-end; /* ডানপাশে অ্যালাইন */
+    padding: 20px;
+  }
+
+  /* Animated Button */
+  .support-btn {
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    color: white; /* বাটনের লেখা সাদা */
+    border: none;
+    padding: 14px 35px;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .support-btn i {
+    color: white; /* শুধুমাত্র আইকনের জন্য সাদা রঙ */
+  }
+
+  .support-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+  }
+
+  .support-btn:active {
+    transform: translateY(0);
+  }
+
+  .support-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff8e8e, #ff6b6b);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .support-btn:hover::before {
+    opacity: 1;
+  }
+
+  .support-btn:focus {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  document.getElementById("supportBtn").addEventListener("click", function() {
+    window.location.href = "https://hidrama.xyz"; // আপনার লিঙ্ক এখানে দিন
+  });
+</script>
+    
+  </div>
+</div>
+
+
+
+      <!-- Contact পেজ -->
+      <div id="contact-content" class="page-content">
+       <!-- <button class="back-btn" onclick="showHome()">← Back to Home</button>-->
+        <h2>Contact Us</h2>
+        <div class="post-body">
+         <p>
+আপনার মতামত, প্রশ্ন বা সহায়তা বিষয়ক যেকোনো কিছু জানাতে আমাদের সাথে যোগাযোগ করুন। আমরা মানবতার কাজকে আরও এগিয়ে নিতে চাই আপনার অংশগ্রহণের মাধ্যমে।
+</p>
+
+<h3>📧 ইমেইল:</h3>
+<p><a href="mailto:tormujorg@gmail.com">tormujorg@gmail.com</a></p>
+
+<h3>🌐 সোশ্যাল মিডিয়া:</h3>
+<ul style="list-style: none;">
+  <li><i class="fab fa-facebook"></i><a href="https://www.facebook.com/share/199Jhkntvm/" target="_blank">/tormujorg</a></li>
+  <li><i class="fab fa-instagram"></i><a href="https://instagram.com/tormujerjonno" target="_blank">/tormujorg</a></li>
+  <li><i class="fab fa-youtube"></i><a href="#" target="_blank">/tormujorg</a></li>
+  <li><i class="fab fa-twitter"></i><a href="#" target="_blank">/tormujorg</a></li>
+</ul>
+<div style="background-color: #fde2e2; color: #b30000; border: 1px solid #f5c2c2; padding: 10px; border-radius: 6px; font-size: 14px; font-family: sans-serif; margin: 10px 0;">
+   😶আমাদের ওয়েবসাইটে দেখানো ছবি গুলো ইন্টারনেট থেকে নেওয়া। তাই আপনি যদি চান যে আপনার ছবি আমাদের website এ না থাকুক, তাহলে দয়া করে আমাদের জানান। আমরা যত তাড়াতাড়ি সম্ভব তা সরিয়ে দেবো। 
+</div>
+<h3>📝 মতামত জানান:</h3>
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeV8xgBMMVRJp9d-35MYzVlXzbK7nDY8igELPrBpXYQzj0Rdg/viewform?embedded=true" width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+
+        </div>
+      </div>
+    </div>
+
+
+
+  <footer>
+    <p>ডেভেলপার: মেহেদী হাসান তুষার</p>
+    <p><a href='#about' onclick="showPage('about'); return false;">আমাদের সম্পর্কে</a> | <a href='#contact' onclick="showPage('contact'); return false;">যোগাযোগ</a> | <a href='#about-developers' onclick="showPage('about-developers'); return false;">ডেভেলপার টিম</a></p>
+    <p>&#169; <data:blog.title/> - সকল অধিকার সংরক্ষিত</p>
+  </footer>
+
+  <script type="text/javascript">
+//<![CDATA[
+
+let totalClicks = 0;
+const maxClicks = 4;
+let isWaiting = false;
+let currentAdScriptId = null;
+
+const adScripts = {
+  ad1: '//pl27090859.profitableratecpm.com/fc/a3/92/fca3927f033f15ab13fa1e6e57e9c7bd.js',
+  ad2: '//pl27090859.profitableratecpm.com/fc/a3/92/fca3927f033f15ab13fa1e6e57e9c7bd.js',
+  ad3: '//pl27090859.profitableratecpm.com/fc/a3/92/fca3927f033f15ab13fa1e6e57e9c7bd.js',
+  ad4: '//pl27090859.profitableratecpm.com/fc/a3/92/fca3927f033f15ab13fa1e6e57e9c7bd.js',
+  ad5: '//pl27090859.profitableratecpm.com/fc/a3/92/fca3927f033f15ab13fa1e6e57e9c7bd.js'
+};
+
+function handleClick(currentBtnId, nextBtnId, msgId, adKey) {
+  if (isWaiting) return;
+  isWaiting = true;
+
+  loadAd(adKey);
+
+  const currentBtn = document.getElementById(currentBtnId);
+  const parentBlock = currentBtn.closest('.button-block');
+  currentBtn.style.display = "none";
+
+  if (msgId) {
+    const msg = document.getElementById(msgId);
+    msg.style.display = "block";
+    setTimeout(() => {
+      msg.style.display = "none";
+    }, 3000);
+  }
+
+  totalClicks = Math.min(totalClicks + 1, maxClicks);
+  let progress = (totalClicks / maxClicks) * 100;
+  document.getElementById("progress-fill").style.width = progress + "%";
+
+  showCooldown(5, parentBlock);
+
+  setTimeout(() => {
+    if (nextBtnId) {
+      const nextBtn = document.getElementById(nextBtnId);
+      nextBtn.closest('.button-block').style.display = "inline-block";
+    }
+
+    if (totalClicks === maxClicks) {
+      document.getElementById("success-msg").style.display = "block";
+      setTimeout(() => {
+        if (!hasSeenPopupToday()) {
+          document.getElementById("thank-you-popup").style.display = "flex";
+          setPopupSeenToday();
+        }
+      }, 3000);
+    }
+
+    isWaiting = false;
+  }, 5000);
+}
+
+function showCooldown(seconds, parentElement) {
+  const cooldownHTML = `
+    <div class="cooldown-timer">
+      <div style="width:120px; height:120px; margin:auto; position:relative;">
+        <svg width="120" height="120">
+          <circle cx="60" cy="60" r="55" stroke="#ddd" stroke-width="8" fill="none" />
+          <circle id="cooldown-circle" cx="60" cy="60" r="55" stroke="#28a745" stroke-width="8" fill="none"
+            stroke-dasharray="345" stroke-dashoffset="0" transform="rotate(-90 60 60)" />
+        </svg>
+        <div id="cooldown-text" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+         font-size:20px; font-weight:bold;">${seconds}</div>
+      </div>
+      <p style="margin-top:5px; color:#555;">অনুগ্রহ করে অপেক্ষা করুন...</p>
+    </div>`;
+
+  const existing = parentElement.querySelector('.cooldown-timer');
+  if (existing) existing.remove();
+  parentElement.insertAdjacentHTML('beforeend', cooldownHTML);
+
+  const circle = parentElement.querySelector('#cooldown-circle');
+  const text = parentElement.querySelector('#cooldown-text');
+  const totalLength = 2 * Math.PI * 55;
+  circle.setAttribute("stroke-dasharray", totalLength);
+  circle.setAttribute("stroke-dashoffset", 0);
+
+  let current = seconds;
+  let interval = setInterval(() => {
+    current--;
+    text.innerText = current;
+    let offset = totalLength * (1 - current / seconds);
+    circle.setAttribute("stroke-dashoffset", offset);
+
+    if (current <= 0) {
+      clearInterval(interval);
+      const timer = parentElement.querySelector('.cooldown-timer');
+      if (timer) timer.remove();
+    }
+  }, 1000);
+}
+
+function closePopup() {
+  document.getElementById("thank-you-popup").style.display = "none";
+}
+
+function hasSeenPopupToday() {
+  const shownDate = localStorage.getItem("popup_shown_date");
+  const today = new Date().toISOString().split("T")[0];
+  return shownDate === today;
+}
+
+function setPopupSeenToday() {
+  const today = new Date().toISOString().split("T")[0];
+  localStorage.setItem("popup_shown_date", today);
+}
+
+function removeCurrentAdScript() {
+  if (currentAdScriptId) {
+    const oldScript = document.getElementById(currentAdScriptId);
+    if (oldScript) {
+      oldScript.remove();
+    }
+    currentAdScriptId = null;
+  }
+}
+
+function loadAd(adKey) {
+  if (!adKey || !adScripts[adKey]) return;
+
+  removeCurrentAdScript();
+
+  const script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src = adScripts[adKey];
+  script.id = 'ad-script-' + adKey;
+  document.body.appendChild(script);
+  currentAdScriptId = 'ad-script-' + adKey;
+}
+
+// === নেভিগেশন অংশ আপডেট ===
+function showPage(pageName, adKey) {
+  var main = document.getElementById('main-content');
+  var dynamic = document.getElementById('dynamic-content');
+  if (main) main.style.display = 'none';
+  if (dynamic) dynamic.style.display = 'block';
+
+  var pages = document.querySelectorAll('.page-content');
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].style.display = 'none';
+  }
+
+  var targetPage = document.getElementById(pageName + '-content');
+  if (targetPage) targetPage.style.display = 'block';
+
+  if (adKey && typeof loadAd === "function") {
+    loadAd(adKey);
+  }
+
+  let newUrl = '/' + pageName;
+  if (location.hash !== '#' + pageName) {
+    history.pushState({ page: pageName }, '', newUrl + '#' + pageName);
+  }
+
+  document.title = pageName.charAt(0).toUpperCase() + pageName.slice(1) + " | Tormujer Jonno";
+}
+
+function showHome() {
+  var main = document.getElementById('main-content');
+  var dynamic = document.getElementById('dynamic-content');
+  if (main) main.style.display = 'block';
+  if (dynamic) dynamic.style.display = 'none';
+  document.title = "Tormujer Jonno";
+
+  if (location.pathname !== '/' || location.hash) {
+    history.pushState({ page: 'home' }, '', '/');
+  }
+}
+
+// পেজ লোড
+window.addEventListener('load', function () {
+  let pageName = location.hash.substring(1);
+  if (pageName) {
+    showPage(pageName, pageName === "help" ? "ad1" : null);
+  } else {
+    showHome();
+  }
+});
+
+// hashchange
+window.addEventListener('hashchange', function () {
+  let pageName = location.hash.substring(1);
+  if (pageName) {
+    showPage(pageName, pageName === "help" ? "ad1" : null);
+  } else {
+    showHome();
+  }
+});
+
+// popstate
+window.addEventListener('popstate', function (event) {
+  let pageName = (event.state && event.state.page) ? event.state.page : location.hash.substring(1);
+
+  if (pageName && pageName !== 'home') {
+    showPage(pageName, pageName === "help" ? "ad1" : null);
+  } else {
+    showHome();
+  }
+});
+
+
+
+const templates = [
+  `<div style="background-color: #ede7f6; color: #4527a0; border: 1px solid #d1c4e9; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>প্রতিদিন সকালে দু’জন ফেরেশতা অবতরণ করেন। একজন বলেন, 'হে আল্লাহ! দানকারীকে তার দানের বিনিময় দিন।' অন্যজন বলেন, 'হে আল্লাহ! কৃপণের সম্পদ ধ্বংস করুন।'</strong><br />
+   — সহীহ বুখারী (১৪৪২)
+</div>`,
+
+`<div style="background-color: #e0f2f1; color: #00695c; border: 1px solid #b2dfdb; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>মুমিনদের মধ্যে উত্তম সেই, যে মানুষের জন্য সবচেয়ে উপকারী।</strong><br />
+   — আল-মুআ'জামুল কাবীর
+</div>`,
+
+`<div style="background-color: #f3e5f5; color: #6a1b9a; border: 1px solid #e1bee7; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>তোমরা কল্যাণকর কাজে একে অপরকে সহযোগিতা করো।</strong><br />
+   — সূরা আল-মায়িদা (৫:২)
+</div>`,
+
+`<div style="background-color: #fce4ec; color: #ad1457; border: 1px solid #f8bbd0; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>তোমরা ভালো কাজ করতে থাকো, নিশ্চয়ই আল্লাহ ভালো কাজকারীদেরকে ভালোবাসেন।</strong><br />
+   — সূরা আল-বাকারা (২:১৯৫)
+</div>`,
+
+`<div style="background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>যে কেউ একটি প্রাণ বাঁচায়, সে যেন গোটা মানবজাতিকে বাঁচাল।</strong><br />
+   — সূরা আল-মায়িদা (৫:৩২)
+</div>`,
+
+`<div style="background-color: #fff8e1; color: #ef6c00; border: 1px solid #ffe0b2; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>তোমরা মানুষের প্রতি দয়া করো, আকাশের অধিপতি তোমাদের প্রতি দয়া করবেন।</strong><br />
+   — তিরমিযী, হাদিস: ১৯২৪
+</div>`,
+
+`<div style="background-color: #f5f5f5; color: #424242; border: 1px solid #e0e0e0; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>তোমরা সালাত কায়েম করো ও যাকাত আদায় করো।</strong><br />
+   — সূরা বাকারা (২:৪৩)
+</div>`,
+
+`<div style="background-color: #fce4ec; color: #ad1457; border: 1px solid #f8bbd0; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>যে ব্যক্তি কোনো মুমিনের পার্থিব দুঃখ-কষ্ট দূর করবে, আল্লাহ কিয়ামতের দিন তার দুঃখ-কষ্ট দূর করবেন।</strong><br />
+   — সহীহ মুসলিম (২৫৮৬)
+</div>`,
+
+`<div style="background-color: #ede7f6; color: #4527a0; border: 1px solid #d1c4e9; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>দান করলে সম্পদ কমে না, বরং বরকত বাড়ে।</strong><br />
+   — সহীহ মুসলিম, হাদিস: ২৫৮৮
+</div>`,
+
+`<div style="background-color: #e3f2fd; color: #0d47a1; border: 1px solid #bbdefb; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>যে ব্যক্তি কোনো বিপদগ্রস্তকে সাহায্য করে, আল্লাহ তার বিপদ দূর করেন দুনিয়া ও আখিরাতে।</strong><br />
+   — সহীহ মুসলিম (২৫৬৬)
+</div>`,
+
+`<div style="background-color: #fdf6ec; color: #5d4037; border: 1px solid #fce4c9; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>আল্লাহর কাছে সবচেয়ে প্রিয় মানুষ সেই, যে মানুষের উপকার করে।</strong><br />
+   — আল-মুআ'জামুল আওসাত, তাবারানী
+</div>`,
+
+`<div style="background-color: #f3e5f5; color: #6a1b9a; border: 1px solid #e1bee7; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>একটি খেজুর দান করেও জাহান্নাম থেকে বাঁচো। যদি তা-ও না পারো, তবে একটি ভালো কথাও যথেষ্ট।</strong><br />
+   — সহীহ বুখারী (১৪১৩)
+</div>`,
+
+`<div style="background-color: #fff8e1; color: #ef6c00; border: 1px solid #ffe0b2; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>তোমরা গোপনে ও প্রকাশ্যে দান করো, আর মানুষের সম্পদ অন্যায়ভাবে ভোগ করো না।</strong><br />
+   — সূরা আল-বাকারা (২:১৮৮)
+</div>`,
+
+`<div style="background-color: #f5f5f5; color: #424242; border: 1px solid #e0e0e0; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>দানশীল ব্যক্তি আল্লাহর নিকটতম, জান্নাতের সবচেয়ে কাছে এবং মানুষের সবচেয়ে প্রিয়।</strong><br />
+   — তিরমিযী (১৯৩০)
+</div>`,
+
+`<div style="background-color: #fce4ec; color: #ad1457; border: 1px solid #f8bbd0; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>সাত ব্যক্তিকে আল্লাহ তার ছায়ায় আশ্রয় দেবেন (কিয়ামতের দিন), যাদের মধ্যে একজন হলো—যে ব্যক্তি গোপনে দান করে, এমনকি তার বাম হাতও জানে না ডান হাত কী দান করল।</strong><br />
+   — সহীহ বুখারী (৬৬০)
+</div>`,
+
+`<div style="background-color: #ede7f6; color: #4527a0; border: 1px solid #d1c4e9; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>দান করলে সম্পদ কমে না, বরং বরকত বাড়ে।</strong><br />
+   — সহীহ মুসলিম, হাদিস: ২৫৮৮
+</div>`,
+
+`<div style="background-color: #e0f2f1; color: #00695c; border: 1px solid #b2dfdb; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>এক ব্যক্তি একটি কুকুরকে পানি পান করাল, আল্লাহ তার এই কাজের জন্য তাকে ক্ষমা করে দিলেন। সাহাবারা জিজ্ঞাসা করলেন, 'হে রাসূল! পশুকে সাহায্য করলেও সওয়াব আছে?' তিনি বললেন, 'প্রত্যেক প্রাণীর সেবায় সওয়াব রয়েছে।'</strong><br />
+   — সহীহ বুখারী (২৩৬৩)
+</div>`,
+
+`<div style="background-color: #ede7f6; color: #4527a0; border: 1px solid #d1c4e9; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>সত্য প্রকাশ করো, এমনকি তা তিক্ত হলেও।</strong><br />
+   — সহীহ বুখারী (৭১৩৮)
+</div>`,
+
+`<div style="background-color: #e0f2f1; color: #00695c; border: 1px solid #b2dfdb; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>যারা দিনে-রাতে গোপনে ও প্রকাশ্যে দান করে, তাদের পুরস্কার তাদের রবের কাছে রয়েছে।</strong><br />
+   — সূরা আল-বাকারা (২:২৭৪)
+</div>`,
+
+`<div style="background-color: #f3e5f5; color: #6a1b9a; border: 1px solid #e1bee7; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>আল্লাহর কসম! নিশ্চয়ই আল্লাহ নিপীড়িতের ডাকে সাড়া দেন, এমনকি সে কাফির হলেও!</strong><br />
+   — মুসনাদ আহমাদ (১৯৯৩৫)
+</div>`,
+
+`<div style="background-color: #fce4ec; color: #ad1457; border: 1px solid #f8bbd0; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>মুমিনগণ পরস্পরের জন্য এক দেহস্বরূপ; যখন এর একটি অঙ্গ ব্যথিত হয়, সমস্ত দেহ জ্বর ও অনিদ্রায় ভোগে।</strong><br />
+   — সহীহ বুখারী (৬০১১)
+</div>`,
+
+`<div style="background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>কিয়ামতের দিন প্রথম যে ফয়সালা হবে তা হবে রক্তের ব্যাপারে (নিরপরাধ হত্যার)।</strong><br />
+   — সহীহ বুখারী (৬৮৬৩)
+</div>`,
+
+`<div style="background-color: #fff8e1; color: #ef6c00; border: 1px solid #ffe0b2; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>তোমরা জুলুম দেখে তা হাত দিয়ে প্রতিহত করো। যদি তা না পার, তবে মুখে প্রতিবাদ করো। যদি তাও না পার, তবে অন্তরে ঘৃণা করো (যা ঈমানের দুর্বলতম স্তর)।</strong><br />
+   — সহীহ মুসলিম (৪৯)
+</div>`,
+
+`<div style="background-color: #f5f5f5; color: #424242; border: 1px solid #e0e0e0; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>নিঃসন্দেহে আল্লাহ তায়ালা সেই বান্দাকে ভালোবাসেন যে অন্যের প্রয়োজন পূরণে দ্রুত ছুটে যায়।</strong><br />
+   — শুআবুল ঈমান (৭৯৬৩)
+</div>`,
+
+`<div style="background-color: #fce4ec; color: #ad1457; border: 1px solid #f8bbd0; padding: 12px; border-radius: 8px; font-size: 14px; font-family: sans-serif; margin: 12px 0;">
+   📖 <strong>তুমি যখন দেখবে নিরীহ মানুষ হত্যা করা হচ্ছে, শিশুরা রাস্তায় মরছে, তখন বুঝবে কিয়ামত কাছাকাছি।</strong><br />
+   — মুসলিম (২৯০৫)
+</div>`,
+];
+
+// র‍্যান্ডম টেমপ্লেট সিলেক্ট করা
+const randomIndex = Math.floor(Math.random() * templates.length);
+document.getElementById("quote-container").innerHTML = templates[randomIndex];
+
+
+//]]>
+</script>
+</body>
+</html>
